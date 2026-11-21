@@ -544,6 +544,12 @@ rules:
   - RULE-SET,global_non_ip,🟢 Proxy
 
   # 国内常见域名 / 直连域名 / 内网域名
+  # 小米 / 米家 / 微信网关 / .cn 顶级域强制直连
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - DOMAIN-SUFFIX,mijia.tech,DIRECT
+  - DOMAIN-SUFFIX,mi.com,DIRECT
+  - DOMAIN-SUFFIX,xiaomi.com,DIRECT
+  - DOMAIN-SUFFIX,wxgateway.com,DIRECT
   - RULE-SET,china_self,DIRECT
   - RULE-SET,china_self,DIRECT
   - RULE-SET,domestic_non_ip,DIRECT
