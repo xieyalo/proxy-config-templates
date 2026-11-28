@@ -375,6 +375,9 @@ rules:
   # 国外流媒体
   - RULE-SET,stream_non_ip,🌍 国外媒体
   - RULE-SET,stream_ip,🌍 国外媒体
+  - DOMAIN-SUFFIX,brightline.tv,🌍 国外媒体
+  - DOMAIN-SUFFIX,discomax.com,🌍 国外媒体
+  - DOMAIN-SUFFIX,litix.io,🌍 国外媒体
   # Telegram
   - RULE-SET,telegram_non_ip,📲 电报信息
   - RULE-SET,telegram_ip,📲 电报信息
@@ -430,12 +433,9 @@ rules:
   - RULE-SET,wechat_self,DIRECT
 
   # AI 手写规则
-  - DOMAIN-SUFFIX,brightline.tv,🤖 AIGC
   - DOMAIN-SUFFIX,character.ai,🤖 AIGC
   - DOMAIN-SUFFIX,cursor.com,🤖 AIGC
-  - DOMAIN-SUFFIX,discomax.com,🤖 AIGC
   - DOMAIN-SUFFIX,huggingface.co,🤖 AIGC
-  - DOMAIN-SUFFIX,litix.io,🤖 AIGC
   - DOMAIN-SUFFIX,meta.ai,🤖 AIGC
   - DOMAIN-SUFFIX,midjourney.com,🤖 AIGC
   - DOMAIN-SUFFIX,mistral.ai,🤖 AIGC

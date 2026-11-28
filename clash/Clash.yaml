@@ -453,7 +453,6 @@ rules:
 
   # 苹果服务
   - RULE-SET,apple_self,🍎 苹果服务
-  - RULE-SET,apple_self,🍎 苹果服务
   - RULE-SET,icloud_private_relay_domainset,🍎 苹果服务
   - RULE-SET,apple_cdn_non_ip,🍎 苹果服务
   - RULE-SET,apple_cn_non_ip,🍎 苹果服务
@@ -465,6 +464,9 @@ rules:
   # 国外流媒体
   - RULE-SET,stream_non_ip,🌍 国外媒体
   - RULE-SET,stream_ip,🌍 国外媒体
+  - DOMAIN-SUFFIX,brightline.tv,🌍 国外媒体
+  - DOMAIN-SUFFIX,discomax.com,🌍 国外媒体
+  - DOMAIN-SUFFIX,litix.io,🌍 国外媒体
   # Telegram
   - RULE-SET,telegram_non_ip,📲 电报信息
   - RULE-SET,telegram_ip,📲 电报信息
@@ -472,12 +474,9 @@ rules:
   # AI 服务 (OpenAI / Claude / Gemini 等)
   - RULE-SET,ai_non_ip,🤖 AIGC
   # AI 手写补充 (规则集未覆盖)
-  - DOMAIN-SUFFIX,brightline.tv,🤖 AIGC
   - DOMAIN-SUFFIX,character.ai,🤖 AIGC
   - DOMAIN-SUFFIX,cursor.com,🤖 AIGC
-  - DOMAIN-SUFFIX,discomax.com,🤖 AIGC
   - DOMAIN-SUFFIX,huggingface.co,🤖 AIGC
-  - DOMAIN-SUFFIX,litix.io,🤖 AIGC
   - DOMAIN-SUFFIX,meta.ai,🤖 AIGC
   - DOMAIN-SUFFIX,midjourney.com,🤖 AIGC
   - DOMAIN-SUFFIX,mistral.ai,🤖 AIGC
@@ -532,14 +531,12 @@ rules:
 
   - RULE-SET,wechat_self,DIRECT
   - RULE-SET,broker,💹 券商
-  - RULE-SET,wechat_self,DIRECT
   - RULE-SET,bank,🏦 银行
   # firstrade 强制走代理
   - DOMAIN-SUFFIX,firstrade.com,🟢 Proxy
   - DOMAIN-SUFFIX,firstrade.com.tw,🟢 Proxy
 
   # 常见海外域名
-  - RULE-SET,global_self,🟢 Proxy
   - RULE-SET,global_self,🟢 Proxy
   - RULE-SET,global_non_ip,🟢 Proxy
 
@@ -550,7 +547,6 @@ rules:
   - DOMAIN-SUFFIX,mi.com,DIRECT
   - DOMAIN-SUFFIX,xiaomi.com,DIRECT
   - DOMAIN-SUFFIX,wxgateway.com,DIRECT
-  - RULE-SET,china_self,DIRECT
   - RULE-SET,china_self,DIRECT
   - RULE-SET,domestic_non_ip,DIRECT
   - RULE-SET,direct_non_ip,DIRECT
