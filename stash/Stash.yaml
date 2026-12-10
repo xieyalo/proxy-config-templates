@@ -105,7 +105,7 @@ proxy-groups:
     type: select
     proxies:
       - 🟢 Proxy
-  # 建议在此独立指定亚洲低延迟节点（如日本/新加坡/台湾），避免美西节点绕回 DC5
+  # 优先独立指定 TUIC5 / Hysteria2 或非 CF Workers 的亚洲优化线路（避免免费 Workers 节点限速）
   - name: 📲 电报信息
     type: select
     proxies:

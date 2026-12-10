@@ -136,6 +136,7 @@ proxy-groups:
     type: select
     proxies:
       - 🟢 Proxy
+  # 优先独立指定 TUIC5 / Hysteria2 或非 CF Workers 的亚洲优化线路（避免免费 Workers 节点限速）
   - name: 📲 电报信息
     type: select
     include-all: true
