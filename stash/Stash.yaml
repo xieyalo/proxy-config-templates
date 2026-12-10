@@ -105,6 +105,7 @@ proxy-groups:
     type: select
     proxies:
       - 🟢 Proxy
+  # 建议在此独立指定亚洲低延迟节点（如日本/新加坡/台湾），避免美西节点绕回 DC5
   - name: 📲 电报信息
     type: select
     proxies:
@@ -378,10 +379,17 @@ rules:
   - DOMAIN-SUFFIX,brightline.tv,🌍 国外媒体
   - DOMAIN-SUFFIX,discomax.com,🌍 国外媒体
   - DOMAIN-SUFFIX,litix.io,🌍 国外媒体
-  # Telegram
+  # Telegram（规则集 + 官方全量 IPv4 DC 段离线兜底）
   - RULE-SET,telegram_non_ip,📲 电报信息
   - RULE-SET,telegram_ip,📲 电报信息
   - PROCESS-NAME,Telegram,📲 电报信息
+  - IP-CIDR,91.108.4.0/22,📲 电报信息,no-resolve
+  - IP-CIDR,91.108.8.0/21,📲 电报信息,no-resolve
+  - IP-CIDR,91.108.16.0/21,📲 电报信息,no-resolve
+  - IP-CIDR,91.108.56.0/22,📲 电报信息,no-resolve
+  - IP-CIDR,149.154.160.0/20,📲 电报信息,no-resolve
+  - IP-CIDR,91.105.192.0/23,📲 电报信息,no-resolve
+  - IP-CIDR,185.76.151.0/24,📲 电报信息,no-resolve
   # AI 服务 (OpenAI / Claude / Gemini 等)
   - RULE-SET,ai_non_ip,🤖 AIGC
   # 其余 Google 域名与 YouTube 同区，保持账号地区一致 (置于 ai 之后，不影响 Gemini 分流)
