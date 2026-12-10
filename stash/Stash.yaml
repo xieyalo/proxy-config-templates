@@ -26,8 +26,44 @@ dns:
   # 国内域名强制走国内 DoH，不走国外 DNS
   nameserver-policy:
     "geosite:cn":
-      - https://doh.pub/dns-query
-      - https://dns.alidns.com/dns-query
+      - https://1.12.12.12/dns-query
+      - https://223.5.5.5/dns-query
+    # 港新银行/券商直连域名强制国内 DoH，防异地 CDN 风控（单键名兼容 Stash）
+    "+.hsbc.com.hk": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.hsbc.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.bochk.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.ocbc.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.ocbc.com.hk": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.ocbc.com.sg": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.wise.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.transferwise.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.schwab.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.schwabapi.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.charlesschwab.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.thinkorswim.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.tdameritrade.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.bbae.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.bbae.io": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.longbridge.global": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.longbridge.hk": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.longbridge-inc.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.usmart.hk": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.zabank.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.za.group": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.elebank.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.airstarbank.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.alipay.hk": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.antbank.hk": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.antbank.sg": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.usmart.sg": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.usmartsecurities.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.usmartglobal.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.starryblu.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.pandaremit.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.ifastgb.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.ifastcorp.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.ifastfinancial.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
+    "+.ifastnetwork.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
   # 这些域名不返回 Fake IP，改善 NTP / STUN / 游戏主机 / 部分 UDP 应用的兼容性
   fake-ip-filter:
     - "*.lan"
@@ -326,6 +362,9 @@ rule-providers:
     interval: 86400
 
 rules:
+  # 局域网直连置顶放行（lan_ip 强制 no-resolve 防前置 DNS 泄漏）
+  - RULE-SET,lan_non_ip,DIRECT
+  - RULE-SET,lan_ip,DIRECT,no-resolve
   # ===== 测漏与隐私防探测（最高优先级，强制 Proxy） =====
   - DOMAIN-SUFFIX,browserleaks.com,🟢 Proxy
   - DOMAIN-SUFFIX,dnsleaktest.com,🟢 Proxy
@@ -469,11 +508,9 @@ rules:
   - RULE-SET,china_self,DIRECT
   - RULE-SET,domestic_non_ip,DIRECT
   - RULE-SET,direct_non_ip,DIRECT
-  - RULE-SET,lan_non_ip,DIRECT
 
   # IP 规则
   - RULE-SET,reject_ip,REJECT-DROP
-  - RULE-SET,lan_ip,DIRECT
   - RULE-SET,domestic_ip,DIRECT
   - RULE-SET,china_ip,DIRECT
 
