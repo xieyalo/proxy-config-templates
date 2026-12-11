@@ -37,11 +37,6 @@ dns:
     "+.ocbc.com.sg": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
     "+.wise.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
     "+.transferwise.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
-    "+.schwab.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
-    "+.schwabapi.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
-    "+.charlesschwab.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
-    "+.thinkorswim.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
-    "+.tdameritrade.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
     "+.bbae.com": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
     "+.bbae.io": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
     "+.longbridge.global": ["https://1.12.12.12/dns-query", "https://223.5.5.5/dns-query"]
@@ -439,7 +434,6 @@ rules:
   - DOMAIN-SUFFIX,bbaecache.com,DIRECT
   - DOMAIN-SUFFIX,bbaepro.com,DIRECT
   - DOMAIN-SUFFIX,bochk.com,DIRECT
-  - DOMAIN-SUFFIX,charlesschwab.com,DIRECT
   - DOMAIN-SUFFIX,hsbc.com,DIRECT
   - DOMAIN-SUFFIX,hsbc.com.hk,DIRECT
   - DOMAIN-SUFFIX,longbridge-inc.com,DIRECT
@@ -452,11 +446,13 @@ rules:
   - DOMAIN-SUFFIX,oraclecloud.com,DIRECT
   - DOMAIN-SUFFIX,vultr.com,DIRECT
 
-  - DOMAIN-SUFFIX,schwab.com,DIRECT
-  - DOMAIN-SUFFIX,schwabapi.com,DIRECT
-  - DOMAIN-SUFFIX,schwabcdn.com,DIRECT
-  - DOMAIN-SUFFIX,tdameritrade.com,DIRECT
-  - DOMAIN-SUFFIX,thinkorswim.com,DIRECT
+  # 嘉信理财（大陆直连受阻，强制走代理）
+  - DOMAIN-SUFFIX,schwab.com,🟢 Proxy
+  - DOMAIN-SUFFIX,schwabapi.com,🟢 Proxy
+  - DOMAIN-SUFFIX,charlesschwab.com,🟢 Proxy
+  - DOMAIN-SUFFIX,schwabcdn.com,🟢 Proxy
+  - DOMAIN-SUFFIX,tdameritrade.com,🟢 Proxy
+  - DOMAIN-SUFFIX,thinkorswim.com,🟢 Proxy
   - DOMAIN-SUFFIX,transferwise.com,DIRECT
   - DOMAIN-SUFFIX,usmart.hk,DIRECT
   # 补充：众安 / 大象 / AlipayHK / 蚂蚁银行 / 新加坡盈立 / iFAST GB / 熊猫速汇 / Starryblu 直连

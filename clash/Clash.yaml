@@ -86,7 +86,7 @@ dns:
     "geosite:cn":
       - https://1.12.12.12/dns-query
       - https://223.5.5.5/dns-query
-    "+.hsbc.com.hk,+.hsbc.com,+.bochk.com,+.ocbc.com,+.ocbc.com.hk,+.ocbc.com.sg,+.wise.com,+.transferwise.com,+.schwab.com,+.schwabapi.com,+.charlesschwab.com,+.thinkorswim.com,+.tdameritrade.com,+.bbae.com,+.bbae.io,+.longbridge.global,+.longbridge.hk,+.longbridge-inc.com,+.usmart.hk,+.zabank.com,+.za.group,+.elebank.com,+.airstarbank.com,+.alipay.hk,+.antbank.hk,+.antbank.sg,+.usmart.sg,+.usmartsecurities.com,+.usmartglobal.com,+.starryblu.com,+.pandaremit.com,+.ifastgb.com,+.ifastcorp.com,+.ifastfinancial.com,+.ifastnetwork.com":
+    "+.hsbc.com.hk,+.hsbc.com,+.bochk.com,+.ocbc.com,+.ocbc.com.hk,+.ocbc.com.sg,+.wise.com,+.transferwise.com,+.bbae.com,+.bbae.io,+.longbridge.global,+.longbridge.hk,+.longbridge-inc.com,+.usmart.hk,+.zabank.com,+.za.group,+.elebank.com,+.airstarbank.com,+.alipay.hk,+.antbank.hk,+.antbank.sg,+.usmart.sg,+.usmartsecurities.com,+.usmartglobal.com,+.starryblu.com,+.pandaremit.com,+.ifastgb.com,+.ifastcorp.com,+.ifastfinancial.com,+.ifastnetwork.com":
       - https://1.12.12.12/dns-query
       - https://223.5.5.5/dns-query
 
@@ -513,12 +513,13 @@ rules:
   - DOMAIN-SUFFIX,ocbc.com.sg,DIRECT
   - DOMAIN-SUFFIX,wise.com,DIRECT
   - DOMAIN-SUFFIX,transferwise.com,DIRECT
-  - DOMAIN-SUFFIX,schwab.com,DIRECT
-  - DOMAIN-SUFFIX,schwabapi.com,DIRECT
-  - DOMAIN-SUFFIX,charlesschwab.com,DIRECT
-  - DOMAIN-SUFFIX,schwabcdn.com,DIRECT
-  - DOMAIN-SUFFIX,thinkorswim.com,DIRECT
-  - DOMAIN-SUFFIX,tdameritrade.com,DIRECT
+  # 嘉信理财（大陆直连受阻，强制走代理，置于 broker 规则集之前）
+  - DOMAIN-SUFFIX,schwab.com,🟢 Proxy
+  - DOMAIN-SUFFIX,schwabapi.com,🟢 Proxy
+  - DOMAIN-SUFFIX,charlesschwab.com,🟢 Proxy
+  - DOMAIN-SUFFIX,schwabcdn.com,🟢 Proxy
+  - DOMAIN-SUFFIX,thinkorswim.com,🟢 Proxy
+  - DOMAIN-SUFFIX,tdameritrade.com,🟢 Proxy
   - DOMAIN-SUFFIX,bbae.com,DIRECT
   - DOMAIN-SUFFIX,bbae.io,DIRECT
   - DOMAIN-SUFFIX,bbaecache.com,DIRECT
