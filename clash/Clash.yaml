@@ -518,6 +518,7 @@ rules:
   - DOMAIN-SUFFIX,schwabapi.com,🟢 Proxy
   - DOMAIN-SUFFIX,charlesschwab.com,🟢 Proxy
   - DOMAIN-SUFFIX,schwabcdn.com,🟢 Proxy
+  - DOMAIN-SUFFIX,schwab.hk,🟢 Proxy
   - DOMAIN-SUFFIX,thinkorswim.com,🟢 Proxy
   - DOMAIN-SUFFIX,tdameritrade.com,🟢 Proxy
   - DOMAIN-SUFFIX,bbae.com,DIRECT
