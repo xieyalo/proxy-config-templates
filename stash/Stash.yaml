@@ -471,6 +471,8 @@ rules:
   - DOMAIN-SUFFIX,bycsi.com,Bybit
   - DOMAIN-SUFFIX,byabcde.com,Bybit
   - DOMAIN-SUFFIX,byd3c3.com,Bybit
+  - DOMAIN-SUFFIX,bybit.biz,Bybit
+  - DOMAIN-SUFFIX,bybdc6.com,Bybit
   - DOMAIN-SUFFIX,transferwise.com,DIRECT
   - DOMAIN-SUFFIX,usmart.hk,DIRECT
   # 补充：众安 / 大象 / AlipayHK / 蚂蚁银行 / 新加坡盈立 / iFAST GB / 熊猫速汇 / Starryblu 直连

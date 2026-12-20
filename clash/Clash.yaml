@@ -538,6 +538,8 @@ rules:
   - DOMAIN-SUFFIX,bycsi.com,Bybit
   - DOMAIN-SUFFIX,byabcde.com,Bybit
   - DOMAIN-SUFFIX,byd3c3.com,Bybit
+  - DOMAIN-SUFFIX,bybit.biz,Bybit
+  - DOMAIN-SUFFIX,bybdc6.com,Bybit
   - DOMAIN-SUFFIX,bbae.com,DIRECT
   - DOMAIN-SUFFIX,bbae.io,DIRECT
   - DOMAIN-SUFFIX,bbaecache.com,DIRECT
