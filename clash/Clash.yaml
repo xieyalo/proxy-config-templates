@@ -145,7 +145,7 @@ proxy-groups:
     include-all: true
     proxies:
       - 🟢 Proxy
-  # Bybit 仅允许台湾等非受限地区（严禁美/新/日/港/陆），默认按名称筛出台湾节点做故障转移（无台湾节点时回退总出口）
+  # Bybit 仅允许台湾等非受限地区（严禁美/新/日/港/陆），按名称筛出台湾节点做故障转移；无可用台湾节点时回退 REJECT 防误走受限地区触发风控
   - name: Bybit
     type: fallback
     include-all: true
@@ -154,7 +154,7 @@ proxy-groups:
     interval: 300
     lazy: true
     proxies:
-      - 🟢 Proxy
+      - REJECT
   - name: 💹 券商
     type: select
     proxies:

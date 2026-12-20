@@ -141,11 +141,16 @@ proxy-groups:
     type: select
     proxies:
       - 🟢 Proxy
-  # Bybit 仅允许台湾等非受限地区（严禁美/新/日/港/陆）；导入台湾节点后建议将其加入本组并固定选用
+  # Bybit 仅允许台湾等非受限地区（严禁美/新/日/港/陆），按名称筛出台湾节点做故障转移；无可用台湾节点时回退 REJECT 防误走受限地区触发风控
   - name: Bybit
-    type: select
+    type: fallback
+    include-all: true
+    filter: "(?i)台湾|台灣|TW|Taiwan|🇹🇼"
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    lazy: true
     proxies:
-      - 🟢 Proxy
+      - REJECT
   - name: 🍎 苹果服务
     type: select
     proxies:
