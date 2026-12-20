@@ -145,6 +145,16 @@ proxy-groups:
     include-all: true
     proxies:
       - 🟢 Proxy
+  # Bybit 仅允许台湾等非受限地区（严禁美/新/日/港/陆），默认按名称筛出台湾节点做故障转移（无台湾节点时回退总出口）
+  - name: Bybit
+    type: fallback
+    include-all: true
+    filter: "(?i)台湾|台灣|TW|Taiwan|🇹🇼"
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    lazy: true
+    proxies:
+      - 🟢 Proxy
   - name: 💹 券商
     type: select
     proxies:
@@ -521,6 +531,13 @@ rules:
   - DOMAIN-SUFFIX,schwab.hk,🟢 Proxy
   - DOMAIN-SUFFIX,thinkorswim.com,🟢 Proxy
   - DOMAIN-SUFFIX,tdameritrade.com,🟢 Proxy
+  # Bybit（固定走台湾故障转移，规避美/新/日/港/陆受限地区）
+  - DOMAIN-SUFFIX,bybit.com,Bybit
+  - DOMAIN-SUFFIX,bytick.com,Bybit
+  - DOMAIN-SUFFIX,bybitglobal.com,Bybit
+  - DOMAIN-SUFFIX,bycsi.com,Bybit
+  - DOMAIN-SUFFIX,byabcde.com,Bybit
+  - DOMAIN-SUFFIX,byd3c3.com,Bybit
   - DOMAIN-SUFFIX,bbae.com,DIRECT
   - DOMAIN-SUFFIX,bbae.io,DIRECT
   - DOMAIN-SUFFIX,bbaecache.com,DIRECT

@@ -141,6 +141,11 @@ proxy-groups:
     type: select
     proxies:
       - 🟢 Proxy
+  # Bybit 仅允许台湾等非受限地区（严禁美/新/日/港/陆）；导入台湾节点后建议将其加入本组并固定选用
+  - name: Bybit
+    type: select
+    proxies:
+      - 🟢 Proxy
   - name: 🍎 苹果服务
     type: select
     proxies:
@@ -454,6 +459,13 @@ rules:
   - DOMAIN-SUFFIX,schwab.hk,🟢 Proxy
   - DOMAIN-SUFFIX,tdameritrade.com,🟢 Proxy
   - DOMAIN-SUFFIX,thinkorswim.com,🟢 Proxy
+  # Bybit（固定走台湾故障转移，规避美/新/日/港/陆受限地区）
+  - DOMAIN-SUFFIX,bybit.com,Bybit
+  - DOMAIN-SUFFIX,bytick.com,Bybit
+  - DOMAIN-SUFFIX,bybitglobal.com,Bybit
+  - DOMAIN-SUFFIX,bycsi.com,Bybit
+  - DOMAIN-SUFFIX,byabcde.com,Bybit
+  - DOMAIN-SUFFIX,byd3c3.com,Bybit
   - DOMAIN-SUFFIX,transferwise.com,DIRECT
   - DOMAIN-SUFFIX,usmart.hk,DIRECT
   # 补充：众安 / 大象 / AlipayHK / 蚂蚁银行 / 新加坡盈立 / iFAST GB / 熊猫速汇 / Starryblu 直连
