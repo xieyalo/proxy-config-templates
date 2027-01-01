@@ -216,6 +216,13 @@ rule-providers:
     url: https://ruleset.skk.moe/Clash/non_ip/reject-drop.txt
     path: ./rules/reject_drop_non_ip.txt
     interval: 86400
+  awavenue_ads:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml
+    path: ./rules/awavenue_ads.yaml
+    interval: 86400
   speedtest_domainset:
     type: http
     behavior: domain
@@ -465,6 +472,7 @@ rules:
   - RULE-SET,reject_domainset,⛔️ 广告拦截
   - RULE-SET,reject_non_ip,⛔️ 广告拦截
   - RULE-SET,reject_drop_non_ip,REJECT-DROP
+  - RULE-SET,awavenue_ads,⛔️ 广告拦截
 
   # 测速网站 / 静态 CDN / 软件下载更新
   - RULE-SET,speedtest_domainset,🟢 Proxy
